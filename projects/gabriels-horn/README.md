@@ -2,6 +2,8 @@
 
 **Boundary First Labs | Mathematical reference note | v0.1.0 | 2026-12-01**
 
+> **Series follow-up (navigation only):** This note is Case 00, the worked example for [The Anatomy of a Paradox](../anatomy-of-a-paradox/README.md), a proposed public suite of mathematical and interdisciplinary investigations. [Original v0.1.0 release snapshot](https://github.com/codexsmith/boundary-first-labs-public/blob/81aebfb28b49d3ca4c89871b94ff75bd7dcdbf2e/projects/gabriels-horn/README.md).
+
 ## Abstract
 
 Gabriel's Horn is a classical solid with finite volume and infinite lateral surface area. The apparent painter's paradox arises when measurements of different dimension and distinct material-deposition operations are treated as interchangeable. We recover the standard integral results, decompose their convergence by dyadic scales, compute an exact saturated radial interior coating, and generalize the convergence thresholds to higher-dimensional horns. The Boundary First contribution is the organization of these familiar mathematical mechanisms as an explicit examination of representational boundaries. No mathematical novelty or priority is asserted.

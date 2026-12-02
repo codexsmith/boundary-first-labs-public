@@ -1,0 +1,56 @@
+schema_version: '0.1'
+release_id: anatomy-of-a-paradox-v0.1.0
+project_slug: anatomy-of-a-paradox
+title: 'The Anatomy of a Paradox'
+version: '0.1.0'
+date: '2026-12-01'
+artifact_type: research_program_plan
+release_status: published
+program_status: proposed
+domain_tags: [mathematics, logic, probability, physics, consequential-systems, mathematical-education]
+canonical_public_owner: projects/anatomy-of-a-paradox
+source_completeness: bounded_visible_span
+source_references: [provenance.md, '../gabriels-horn/README.md']
+chatgpt_conversation_url: 'https://chatgpt.com/share/e/6b0f75b7-7a60-8009-a390-e4d4862bc165?ogimg=plain'
+source_locator_scope: Founder-supplied originating conversation share locator; later plan messages may not be included in shared snapshot.
+intellectual_provenance:
+  inherited_foundations: [classical paradoxes, native mathematical and scientific theories, formal limitations and counterexamples]
+  prior_art_and_influences: [Gabriel's Horn public reference note v0.1.0]
+  reconstruction_or_translation: proposed native-domain derivation and comparative diagnosis procedure
+  bfl_specific_addition: program organization, proposed taxonomy and reference-case calibration design
+  novelty_claim: none
+claims:
+  status: proposed_program_and_working_taxonomy
+  claim_ceiling: plan and educational reference only; no suite validation or new theorem
+  assumptions: [native-domain standards retained, case-specific evidence and review required]
+  evidence_paths: [README.md, cases.md, claims.md]
+  counterevidence_paths: []
+  known_defects: []
+  external_review: not_performed
+inventory:
+  worked_example: AP-00
+  worked_example_owner: projects/gabriels-horn
+  proposed_case_count: 52
+  completed_followup_cases: 0
+  proposed_next_case: AP-15
+rights:
+  rights_review: founder_authorized_plan_no_new_license_grant
+  authors: [Boundary First Labs, ChatGPT-assisted drafting]
+  copyright_holders: []
+  license_expression: null
+  licensed_paths: []
+  excluded_paths: []
+  third_party_materials: []
+  spdx_reuse_annotations: not_applied
+review:
+  route: P1
+  founder_or_owner_approved: true
+  domain_reviewed: false
+  rights_cleared: true
+  privacy_security_checked: true
+  publication_steward_approved: false
+  note: Authorization is limited to the public plan; each future substantive case requires its own release review and approval.
+corrections:
+  contact_or_issue_url: https://github.com/codexsmith/boundary-first-labs-public/issues
+  supersedes: null
+  known_limitations: [provisional case taxonomy, no independent domain review, no complete prior-art survey, no executed calibration suite]

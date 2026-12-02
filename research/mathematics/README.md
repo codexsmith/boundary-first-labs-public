@@ -10,4 +10,8 @@ Every release should identify established theorems/formulas, prior art, the exac
 
 - [Gabriel's Horn: A Boundary-First Examination of the Painter's Paradox](../../projects/gabriels-horn/README.md) — v0.1.0; finite volume, infinite area, dyadic scales, radial coating and dimensional convergence. Classical background and analytic deductions; no claim of novelty or independent certification.
 
+## Proposed public research programs
+
+- [The Anatomy of a Paradox](../../projects/anatomy-of-a-paradox/README.md) — proposed calibration and education suite, anchored in the published Gabriel's Horn worked example. [52 candidate investigations](../../projects/anatomy-of-a-paradox/cases.md); no completed follow-up cases or suite validation claimed.
+
 Released artifacts live under [projects](../../projects/README.md).

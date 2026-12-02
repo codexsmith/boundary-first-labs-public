@@ -6,6 +6,8 @@
 
 - [Gabriel's Horn: A Boundary-First Examination of the Painter's Paradox](gabriels-horn/README.md) — v0.1.0 (2026-12-01), educational mathematical reference note; classical calculus and bounded explanatory interpretation. [Release manifest](gabriels-horn/release.yaml).
 
+- [The Anatomy of a Paradox](anatomy-of-a-paradox/README.md) — v0.1.0 public research program plan; Gabriel's Horn is the worked example, with 52 further proposed subjects. [Candidate inventory](anatomy-of-a-paradox/cases.md) · [Release manifest](anatomy-of-a-paradox/release.yaml).
+
 Future packages require founder review of disclosure scope and explicit publication approval.
 
 A future approved package uses a readable slug, for example:
