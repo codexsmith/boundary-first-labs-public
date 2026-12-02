@@ -1,0 +1,48 @@
+schema_version: '0.1'
+release_id: gabriels-horn-v0.1.0
+project_slug: gabriels-horn
+title: "Gabriel's Horn: A Boundary-First Examination of the Painter's Paradox"
+version: '0.1.0'
+date: '2026-12-01'
+artifact_type: research_note
+release_status: published
+domain_tags: [mathematics, geometry, calculus, boundary-first, mathematical-education]
+canonical_public_owner: projects/gabriels-horn
+source_completeness: bounded_visible_span
+source_references: [provenance.md, 'README.md#7-inherited-mathematics-and-related-work']
+chatgpt_conversation_url: 'https://chatgpt.com/share/e/6b0f75b7-7a60-8009-a390-e4d4862bc165?ogimg=plain'
+intellectual_provenance:
+  inherited_foundations: [classical Gabriel's Horn, disk integration, surface of revolution, improper integrals, comparison tests]
+  prior_art_and_influences: ['Robert M. Gethner, Can You Paint a Can of Paint? (2005)', "MathWorld: Gabriel's Horn", 'OpenStax Calculus Volume 2']
+  reconstruction_or_translation: classical calculus with explicit assumptions and dyadic blocks
+  bfl_specific_addition: explanatory composition and representational-boundary diagnostic
+  novelty_claim: none
+claims:
+  status: analytic_derivations_and_explanatory_interpretation
+  claim_ceiling: stated Euclidean models only; no novelty or physical feasibility asserted
+  assumptions: [normalized Euclidean length coordinates, p > 0, d >= 2 for dimensional family, radial coating with specified saturation]
+  evidence_paths: [README.md, claims.md]
+  counterevidence_paths: []
+  known_defects: []
+  external_review: not_performed
+rights:
+  rights_review: publication_authorized_references_only_no_license_grant
+  authors: [Boundary First Labs, ChatGPT-assisted drafting]
+  copyright_holders: []
+  license_expression: null
+  licensed_paths: []
+  excluded_paths: []
+  third_party_materials: [bibliographic references only]
+  spdx_reuse_annotations: not_applied
+review:
+  route: P1
+  founder_or_owner_approved: true
+  domain_reviewed: false
+  rights_cleared: true
+  privacy_security_checked: true
+  publication_steward_approved: false
+  note: Founder authorized public release; ordinary editorial check, no separate steward signature or independent specialist review claimed. Rights clearance is for this publication only, not a copyright ownership determination or reuse license.
+corrections:
+  contact_or_issue_url: https://github.com/codexsmith/boundary-first-labs-public/issues
+  supersedes: null
+  known_limitations: [idealized continuum geometry, no physical deposition process, no claim of priority, no independent specialist review]

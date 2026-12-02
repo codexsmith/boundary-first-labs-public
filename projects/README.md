@@ -4,7 +4,9 @@
 
 ## Publicly available project packages
 
-No substantive research project is currently listed for distribution. Any future package requires founder review of disclosure scope and explicit publication approval.
+- [Gabriel's Horn: A Boundary-First Examination of the Painter's Paradox](gabriels-horn/README.md) — v0.1.0 (2026-12-01), educational mathematical reference note; classical calculus and bounded explanatory interpretation. [Release manifest](gabriels-horn/release.yaml).
+
+Future packages require founder review of disclosure scope and explicit publication approval.
 
 A future approved package uses a readable slug, for example:
 
