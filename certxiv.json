@@ -1,0 +1,8 @@
+{
+  "checks": [
+    {
+      "run": "projects/convex-hull-boundary-computation/verify.py",
+      "timeout_seconds": 45
+    }
+  ]
+}

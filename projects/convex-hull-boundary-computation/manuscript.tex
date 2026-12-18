@@ -1,0 +1,342 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array,enumitem,graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,pdftitle={Convex Hull Algorithms as Models of Procedural Boundary Computation},pdfauthor={Nicholas T. Smith}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{Boundary First Labs}}\fancyhead[R]{\small Research preprint draft}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlist{nosep,leftmargin=1.5em}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{example}[definition]{Example}
+\newtheorem{remark}[definition]{Remark}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Hull}{\operatorname{conv}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Aff}{\mathbf{Aff}_{\mathrm{fd}}}
+\newcommand{\CSp}{\mathbf{ClSp}}
+\newcommand{\Conv}{\operatorname{Conv}}
+\newcommand{\ori}{\operatorname{orient}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\textsc{Boundary First Labs \quad | \quad Foundations and Computational Geometry}}\\[14pt]
+{\LARGE\bfseries Convex Hull Algorithms as Models of\\[4pt] Procedural Boundary Computation}\\[9pt]
+{\large Closure, Admissibility, Representational Integrity,\\ and the Grothendieck Construction}\\[14pt]
+{\large Nicholas T. Smith}\\[3pt]
+Boundary First Labs, Augusta, Georgia, USA\\
+\href{https://boundaryfirstlabs.com}{boundaryfirstlabs.com}\\[8pt]
+{\small December 18, 2026 \quad $\cdot$ \quad Version 0.2 \quad $\cdot$ \quad Preprint draft}
+\end{center}
+\begin{abstract}
+In what precise sense is a convex hull algorithm a boundary algorithm, and what structure connects it to a general architecture for admissible computational transformations? We develop a self-contained comparison through closure operators, finite consequence saturation, transition-system refinement, and indexed categories. Convex hull is recovered exactly as least convex closure, with an adjunction to inclusion and a recursive update law. Affine maps commute with hull formation, yielding a natural transformation and a covariant Grothendieck construction whose objects are convex regions in specified ambient spaces. A general closure-space construction supplies an explicit categorical comparison beyond Euclidean geometry. Counterexamples delimit what these correspondences preserve: hulls lose source distinctions, topological boundaries do not generally commute with projection, and a single monotone-chain stack does not preserve the hull of every processed prefix. These distinctions motivate a task-relative criterion for representational referential integrity. We state the remaining obligations for integrating a convex hull implementation with Boundary First Labs' Boundary Algorithm and Procedural Agentic Computation program. The contribution is a mathematical reconstruction and a bounded specialization contract; it does not establish equivalence with the complete lab architecture. Standard results are proved for clarity, and their reconstruction is not claimed as new convex geometry or a new hull algorithm.
+\end{abstract}
+\begin{flushleft}\small\textbf{Keywords:} convex hull; closure operator; admissible transformation;\\ Grothendieck construction; procedural agency; representational integrity.\end{flushleft}
+
+\section{Introduction and scope}
+Convex hull algorithms take supplied points and construct a representation of their least convex enclosure. Their implementations differ, but each must relate local decisions to a global geometric specification. This makes them useful models for investigating a broader computational question: how does a procedure construct and qualify a boundary while preserving the information required by its task?
+
+The motivating observation of this paper is the author's identification of convex hull computation as a concrete comparison for Boundary First Labs' Boundary Algorithm. In the lab's terminology, a boundary governs distinctions, information transfer, and admissible transformation. This operational usage is broader than the topological boundary of a set. The related Procedural Agentic Computation (PAC) program organizes task requirements, represented state, proposed operations, qualification, and evidence. A companion manuscript makes its agent-function and state-update interfaces explicit \cite{smith}. The present paper isolates a mathematical fragment that can be examined without presupposing implementation or correctness of the whole architecture.
+
+Three levels must be separated. First, a \emph{semantic construction} associates an input with its specified mathematical result. Second, an \emph{algorithm} realizes that construction through effective operations. Third, an \emph{agentic controller} may select an algorithm, acquire missing information, revise a representation, or report an unresolved obligation. A universal property of the result does not by itself provide a program, and a program does not by itself establish the properties of a surrounding research agent.
+
+The comparison has four concrete outputs: an exact closure specialization; an operational interface with explicit proof obligations; a categorical organization of contexts and transport; and counterexamples identifying information that each representation loses. The Grothendieck construction is appropriate to the third output. There is no single generic object called a ``Grothendieck morphism'' that automatically establishes a relationship between two algorithms.
+
+\paragraph{Logical and evidential setting.}
+Unless stated otherwise, the proofs use ordinary classical set-based mathematics. Categories are taken in suitable universes, or restricted to a chosen small collection of carriers. A claim of constructive reverse mathematics would additionally require a specified weak base and forward and reverse implications over it. This paper supplies a specialization analysis, not such an equivalence over a weak base. All numbered results below have mathematical arguments in the manuscript; none is reported as machine checked here.
+
+\section{Convex region, geometric boundary, and output representation}
+For $S\subseteq\R^d$, define
+\[
+\Hull(S)=\left\{\sum_{i=1}^{m}\lambda_i p_i:
+ m\geq 1,\ p_i\in S,\ \lambda_i\geq0,\ \sum_i\lambda_i=1\right\},
+\qquad \Hull(\varnothing)=\varnothing.
+\]
+This definition works in every finite dimension. Planar algorithms are instances, not the dimensional limit of the construction. For finite $S$, the hull is a polytope; a vertex list, a face structure, or a half-space description may represent it. These outputs have different interfaces.
+
+The topological boundary is instead
+\[
+\partial C=\overline C\setminus\operatorname{int}(C).
+\]
+Its meaning depends on the ambient topology. For arbitrary $S$, $\Hull(S)$ need not be topologically closed; convex closure below is order-theoretic closure, not topological closure. A segment in $\R^2$ has empty ambient interior, so its ambient boundary is the entire segment. In its affine hull, its relative boundary consists of its endpoints. A planar hull algorithm returning two endpoints therefore returns a generating representation, not an enumeration of every point of the ambient boundary.
+
+The computational geometry literature already distinguishes hull regions and extreme-point output. CGAL documents multiple planar hull implementations and a traits interface for the predicates they require \cite{cgal}. Our comparison uses that established problem rather than introducing a new hull specification.
+
+\begin{definition}[Least admissible completion]\label{def:completion}
+Let $X$ be a carrier, and let $\mathcal A\subseteq\Pow(X)$ contain $X$ and be closed under arbitrary intersections, including the empty intersection. Define
+\[
+ c_{\mathcal A}(S)=\bigcap\{C\in\mathcal A:S\subseteq C\}.
+\]
+Elements of $\mathcal A$ are called admissible regions for this construction. This is a local mathematical definition; it does not identify every PAC admission rule with a family of subsets.
+\end{definition}
+
+\begin{theorem}[Closure and universal property]\label{thm:closure}
+The map $c=c_{\mathcal A}$ is extensive, monotone, and idempotent:
+\[
+ S\subseteq c(S),\qquad S\subseteq T\Rightarrow c(S)\subseteq c(T),
+ \qquad c(c(S))=c(S).
+\]
+Its fixed points are exactly $\mathcal A$. As a map $c:\Pow(X)\to\mathcal A$ between inclusion posets, it is left adjoint to inclusion $i:\mathcal A\hookrightarrow\Pow(X)$:
+\begin{equation}\label{eq:adjunction}
+ c(S)\subseteq C\quad\Longleftrightarrow\quad S\subseteq i(C)
+ \qquad(C\in\mathcal A).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Every member of the defining intersection contains $S$, proving extensivity. Every admissible superset of $T$ is an admissible superset of $S$ when $S\subseteq T$, proving monotonicity. Intersection closure gives $c(S)\in\mathcal A$. For $C\in\mathcal A$, its occurrence in the defining intersection gives $c(C)\subseteq C$, and extensivity gives equality. Hence the fixed points are precisely $\mathcal A$, and idempotence follows. If $S\subseteq C\in\mathcal A$, minimality gives $c(S)\subseteq C$; the converse follows from extensivity. This proves the adjunction.
+\end{proof}
+
+\begin{corollary}[Exact convex specialization]\label{cor:specialization}
+Taking $X=\R^d$ and $\mathcal A=\Conv(\R^d)$ gives $c_{\mathcal A}(S)=\Hull(S)$.
+\end{corollary}
+\begin{proof}
+Intersections of convex sets are convex. The finite-combination set defining $\Hull(S)$ contains $S$ and is convex, by flattening a convex combination of convex combinations. Every convex superset of $S$ contains all those finite combinations. Thus it is precisely the least convex superset.
+\end{proof}
+This establishes a semantic specialization of Definition~\ref{def:completion}. To call it a specialization of an implemented Boundary Algorithm additionally requires an interpretation of that implementation into the defined semantics.
+
+\begin{proposition}[Incremental closure law]\label{prop:increment}
+For every closure operator $c$ and subsets $S,T$ of its carrier,
+\begin{equation}\label{eq:increment}
+ c(S\cup T)=c(c(S)\cup T).
+\end{equation}
+Consequently, if $H_k=\Hull(\{p_1,\ldots,p_k\})$, then
+$H_{k+1}=\Hull(H_k\cup\{p_{k+1}\})$.
+\end{proposition}
+\begin{proof}
+Extensivity and monotonicity give the forward inclusion. Conversely, $c(S)\subseteq c(S\cup T)$ and $T\subseteq c(S\cup T)$. Apply monotonicity to their union, followed by idempotence.
+\end{proof}
+The identity makes the closure a sufficient mathematical state for future insertion queries about closure. It does not supply a finite encoding, an update routine, or adequacy for provenance, deletion, or other later tasks.
+
+\section{Finite construction and the limits of admissibility}
+The intersection definition is extensional. Even when a least completion exists, its effective computation need not follow. A finite consequence system gives one explicit realization.
+
+\begin{definition}[Finite consequence saturation]
+Let $X$ be finite. A rule is a pair $(A,x)$, written $A\Rightarrow x$, with $A\subseteq X$ and $x\in X$. For a finite rule set $\mathcal R$, set
+\[
+ T_{\mathcal R}(U)=U\cup\{x:(A\Rightarrow x)\in\mathcal R,\ A\subseteq U\}.
+\]
+Starting with $U_0=S$, repeatedly apply $T_{\mathcal R}$ until equality is reached.
+\end{definition}
+\begin{theorem}[Finite realization]\label{thm:saturation}
+Saturation computes the least rule-closed superset $c_{\mathcal R}(S)$. There are at most $|X\setminus S|$ strict growth rounds, followed by a fixed-point check. Every intermediate $U_j$ satisfies $c_{\mathcal R}(U_j)=c_{\mathcal R}(S)$.
+\end{theorem}
+\begin{proof}
+The sequence is increasing, and every strict step adds at least one previously absent element. Thus it stabilizes within the stated bound. If $D$ is rule closed and contains $S$, induction gives $U_j\subseteq D$ at every round. The stable set is itself rule closed, so it is least. Each intermediate set lies between $S$ and its least closed superset. Monotonicity and idempotence then give equality of their closures.
+\end{proof}
+If an arbitrary closure $c$ on a finite $X$ is available as a complete table, the finite rule set
+\[
+ \mathcal R_c=\{A\Rightarrow x:A\subseteq X,\ x\in c(A)\}
+\]
+realizes it. Indeed, its closed sets are precisely the fixed points of $c$. This is an existence construction with potentially exponential description size; it is not an efficient general-purpose algorithm.
+
+A finite ground set $E\subset\R^d$ admits the discrete closure
+\[
+ c_E(A)=E\cap\Hull(A)\qquad(A\subseteq E).
+\]
+Its result records which supplied ground points lie in the geometric hull, not every point in the hull region. Confusing these codomains would invalidate the comparison.
+
+\paragraph{Why arbitrary constraints are insufficient.}
+Let $X=\{a,b\}$ and let admissible sets be $\{a\},\{b\},X$. The empty input has two incomparable minimal admissible supersets and no least one. Their intersection is not admissible. Thus an arbitrary collection of acceptable states does not entail a closure semantics. Path-dependent, resource-sensitive, or revocable admission rules require additional state and may not be modeled by a fixed intersection-closed family at all.
+
+\paragraph{Abstract convexity.}
+Edelman and Jamison's finite convex geometries impose additional structure on closure, notably $c(\varnothing)=\varnothing$ and anti-exchange: for closed $K$ and distinct $p,q\notin K$,
+\[
+ q\in c(K\cup\{p\})\ \Longrightarrow\ p\notin c(K\cup\{q\}).
+\]
+Their theory provides an established intermediate comparison \cite{edelman}. General closure systems need not satisfy this law. We do not infer anti-exchange for the full Boundary Algorithm from its boundary terminology.
+
+\section{Operational comparison: a complete state matters}\label{sec:operational}
+For planar points $a,b,c$, define
+\[
+ \ori(a,b,c)=(b_x-a_x)(c_y-a_y)-(b_y-a_y)(c_x-a_x).
+\]
+Andrew's monotone-chain construction sorts and deduplicates points, scans them in each direction, and removes a stack's final candidate while the next turn is non-left. Using the condition $\ori\leq0$ discards collinear intermediate points, retaining extreme endpoints. A final concatenation removes repeated chain endpoints. Empty and singleton inputs require their own return cases.
+
+A useful state description is
+\[
+ q=(P,i,\phi,L,U,\mathcal E),
+\]
+where $P$ is the sorted distinct input, $i$ the scan position, $\phi$ the phase, $L,U$ the chain stacks, and $\mathcal E$ an optional evidence record. A procedure can propose a push or pop, qualify it by an exact predicate, and record its effect. This resembles the lab's admissible-transformation vocabulary, but the resemblance is not yet a simulation theorem.
+
+\begin{example}[A stack pop does not preserve the full prefix hull]\label{ex:pop}
+Take lexicographically ordered points $a=(0,0)$, $b=(1,1)$, and $c=(2,0)$. Since $\ori(a,b,c)=-2$, the lower scan removes $b$ and retains the chain $(a,c)$. But
+\[
+ \Hull(\{a,b,c\})\ne\Hull(\{a,c\}).
+\]
+The former is a triangle; the latter is a segment. The upper scan retains $b$. The final two-chain output is correct, while a proposed invariant identifying one stack's hull with the full processed hull is false.
+\end{example}
+This separates three operations: consequence saturation preserves a fixed closure while adding consequences; insertion changes the target closure as new input arrives; and a scan may revise a partial representation while preserving only directional information needed for final reconstruction.
+
+An Isabelle Archive of Formal Proofs development gives an independent reference for Andrew's construction: it proves input/output hull equality and irredundancy, using directional support invariants \cite{afp}. We inspected its published specification, not a local replay of its proof session. Its correctness results therefore are cited as external work, not as verification of the present manuscript or the lab's machinery.
+
+\paragraph{Refinement contract.}
+Let $Q_A,Q_B$ be states of a concrete hull program and a selected Boundary Algorithm provider, with transition relations $\to_A,\to_B$. An operational comparison should define a relation $\mathcal S\subseteq Q_A\times Q_B$ satisfying:
+\begin{enumerate}
+\item Initial states for each accepted input are related.
+\item If $q\mathcal S r$ and $q\to_A q'$, some finite $r\to_B^*r'$ satisfies $q'\mathcal S r'$.
+\item Related terminal states decode to the same specified hull and satisfy the certificate contract.
+\item Concrete executions terminate under stated assumptions; the chosen simulation introduces no infinite internal execution or unbounded overhead claim without proof.
+\end{enumerate}
+The first three clauses express a forward simulation with possible stuttering; they do not establish a bisimulation or exclude extra target behavior. A stronger equivalence requires additional direction and divergence conditions. Identity and composition belong to a separate categorical interpretation, not to this list by terminology alone.
+
+\paragraph{Arithmetic assumptions.}
+Exact rational coordinates provide decidable sorting and determinant signs. Arbitrary real numbers supplied by approximation oracles do not in general provide a terminating exact zero test. Floating-point predicates need an explicit robustness or error contract. The usual $O(n\log n)$ comparison/real-arithmetic account is not a bit-complexity result, and exact rational operations have representation-dependent cost. No new complexity bound is claimed here.
+
+\section{Morphisms and indexed contexts}\label{sec:category}
+\subsection{Affine transport and naturality}
+Let $\Aff$ have objects $\R^d$ for $d\geq0$ and affine maps as arrows. The power-set direct-image functor sends $V$ to its inclusion poset $\Pow(V)$. Direct image also defines a functor $\Conv:\Aff\to\mathbf{Cat}$ because affine images of convex sets are convex.
+
+\begin{proposition}[Affine naturality]\label{prop:naturality}
+For every affine $f:V\to W$ and every $S\subseteq V$,
+\begin{equation}\label{eq:naturality}
+ f[\Hull_V(S)]=\Hull_W(f[S]).
+\end{equation}
+Thus the hull maps form a natural transformation $\Pow\Rightarrow\Conv$, where both functors act by direct image on affine arrows.
+\end{proposition}
+\begin{proof}
+An affine map preserves finite convex combinations. This gives one inclusion. Conversely, every finite combination of points of $f[S]$ is the image of the same combination of chosen preimages in $S$. Only finitely many preimages are needed in each instance. The empty case is immediate. Naturality is exactly this equality of the two composites.
+\end{proof}
+No injectivity or dimension-preservation assumption is required. The result concerns the decoded region; it does not say that a particular sorted vertex list, choice of redundant points, running time, or internal trace commutes with projection.
+
+\subsection{General closure-space transport}
+\begin{definition}[Closure spaces and continuous maps]
+An object of $\CSp$ is $(X,c_X)$ with a closure operator on $\Pow(X)$. A map $f:(X,c_X)\to(Y,c_Y)$ is closure continuous if
+\begin{equation}\label{eq:continuous}
+ f[c_X(S)]\subseteq c_Y(f[S])\qquad(S\subseteq X).
+\end{equation}
+This continuity is relative to the declared closures; it is not automatically ordinary topological continuity.
+\end{definition}
+Identities satisfy the condition and composition preserves it, so these data form a category. Inverse image takes closed sets to closed sets: if $D=c_Y(D)$, condition~\eqref{eq:continuous} gives $c_X(f^{-1}D)\subseteq f^{-1}D$, and extensivity gives equality.
+
+\begin{theorem}[Transport adjunction and functoriality]\label{thm:transport}
+For a closure-continuous map $f:X\to Y$, define on closed sets
+\[
+ f_!(C)=c_Y(f[C]),\qquad f^*(D)=f^{-1}(D).
+\]
+Then $f_!\dashv f^*$. Moreover, $X\mapsto\Fix(c_X)$ and $f\mapsto f_!$ define a covariant functor $\mathcal F:\CSp\to\mathbf{Cat}$.
+\end{theorem}
+\begin{proof}
+For closed $C,D$, leastness gives $c_Y(f[C])\subseteq D$ iff $f[C]\subseteq D$, which is equivalent to $C\subseteq f^{-1}D$. This proves the adjunction. For composable $f:X\to Y$ and $g:Y\to Z$, continuity and idempotence give
+\[
+ c_Z\bigl(g[c_Y(f[C])]\bigr)\subseteq c_Z(g[f[C]]).
+\]
+Extensivity gives the reverse inclusion. Hence $(g\circ f)_!=g_!\circ f_!$. On a closed $C$, $(\mathrm{id}_X)_!(C)=c_X(C)=C$, proving the identity law.
+\end{proof}
+This theorem supplies a mathematically defined generalization. In general only inclusion~\eqref{eq:continuous} holds; equality as in affine hull transport is a stronger requirement.
+
+\subsection{The Grothendieck construction and an explicit comparison}
+The covariant Grothendieck construction assembles a functor's varying categories into a total category. Standard accounts of indexed and fibred categories explain the general construction \cite{streicher,lanfranchi}. We give the relevant instance explicitly.
+
+For $\Conv:\Aff\to\mathbf{Cat}$, an object of $\int\Conv$ is $(V,C)$ with $C$ convex in $V$. An arrow $(V,C)\to(W,D)$ is an affine map $f:V\to W$ such that $f[C]\subseteq D$. Composition is composition of the underlying affine maps. The projection to $\Aff$ is a split opfibration: a chosen opcartesian lift over $f$ is
+\[
+ (V,C)\xrightarrow{f}(W,f[C]).
+\]
+Indeed, any arrow over $g\circ f$ from $(V,C)$ factors uniquely through this arrow over $g$, because $g(f[C])\subseteq E$ is precisely the required containment.
+
+For the closure-space functor $\mathcal F$ of Theorem~\ref{thm:transport}, objects of $\int\mathcal F$ are $((X,c_X),C)$ with $C$ closed. Arrows over $f:X\to Y$ satisfy $c_Y(f[C])\subseteq D$. Its chosen opcartesian lift ends at $((Y,c_Y),c_Y(f[C]))$, by the same factorization argument and the functoriality already proved.
+
+\begin{proposition}[Concrete categorical comparison]\label{prop:comparison}
+There is a functor
+\[
+ K:\Aff\longrightarrow\CSp,\qquad V\longmapsto(V,\Hull_V),
+\]
+and a faithful induced functor
+\[
+ J:\int\Conv\longrightarrow\int\mathcal F,
+ \qquad(V,C)\longmapsto((V,\Hull_V),C).
+\]
+It sends an affine arrow to its underlying closure-continuous map, covers $K$, and preserves the displayed opcartesian lifts.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:naturality} implies closure continuity, so $K$ is defined; it preserves identities and composition because it leaves underlying maps unchanged. On the image of $K$, fixed points are exactly convex sets, and $f_!(C)=f[C]$. Thus the arrow condition in both total categories agrees for affine $f$. Identity and composition are preserved. Distinct affine arrows remain distinct functions, giving faithfulness. The displayed lifts have the same target under $J$, proving their preservation.
+\end{proof}
+No fullness is asserted: the general target permits closure-continuous maps beyond the chosen affine arrows. More importantly, $\int\mathcal F$ is the explicit closure model defined here. An identification of this category with all Boundary Algorithm states is not proved. Such states may carry provenance, budgets, effects, unresolved obligations, and path-dependent information absent from closed subsets.
+
+\section{Representational referential integrity}\label{sec:information}
+A representation is adequate relative to a target distinction. Let $\Omega$ be source states, $O:\Omega\to Y$ an observation or encoding, and $D:\Omega\to Z$ a required distinction. The necessary and sufficient extensional condition for recovery on the observed image is
+\begin{equation}\label{eq:factor}
+ O(x)=O(x')\ \Longrightarrow\ D(x)=D(x'),
+ \quad\text{equivalently}\quad\ker O\subseteq\ker D.
+\end{equation}
+Here kernels are equivalence relations of equal outputs, not linear nullspaces.
+
+\begin{proposition}[Task-relative recovery]\label{prop:recovery}
+In the stated classical set-based setting, condition~\eqref{eq:factor} is equivalent to a map $d:O(\Omega)\to Z$ with $D=d\circ\bar O$, where $\bar O$ is $O$ corestricted to its image.
+\end{proposition}
+\begin{proof}
+Factorization makes equal observations imply equal targets. Conversely, assign each observed value the target value of any source state producing it. Condition~\eqref{eq:factor} makes this assignment unique and well defined. No extension outside the observed image is needed.
+\end{proof}
+This is an extensional factorization criterion, not a general effective decoder. The lab uses such a condition to articulate information requirements \cite{smith}. Here ``representational referential integrity'' means maintaining the source, interpretation, and target distinctions required by a declared task across its representation changes; it is not an assertion that every useful compression is invertible.
+
+\begin{example}[Hull versus input]\label{ex:source}
+Let $S_1=\{(0,0),(2,0),(2,2),(0,2)\}$ and $S_2=S_1\cup\{(1,1)\}$. They have identical hulls but different source sets and cardinalities. With $O(S)=\Hull(S)$, neither exact source recovery nor cardinality recovery factors through $O$ on a domain containing both. Original record multiplicity, arrival order, and provenance require still richer source types than finite sets.
+\end{example}
+
+\begin{example}[Deletion requires additional state]\label{ex:deletion}
+Let $A=\{(0,0),(2,0),(0,2)\}$ and $B=A\cup\{(1,0)\}$. Initially their hulls agree. Delete the shared input point $(2,0)$. The hull of $A\setminus\{(2,0)\}$ is a vertical segment, while that of $B\setminus\{(2,0)\}$ is a triangle. Therefore no function of the initial hull and that deletion instruction alone computes both outcomes. Equation~\eqref{eq:increment} only established insertion sufficiency.
+\end{example}
+
+\begin{example}[Topological boundary does not commute with projection]\label{ex:projection}
+Take $C=[0,1]^2$ and $\pi(x,y)=x$. Its perimeter projects onto all of $[0,1]$, whereas the relative boundary of $\pi[C]$ in its affine hull $\R$ is $\{0,1\}$. Thus
+\[
+ \pi[\partial C]=[0,1]\ne\{0,1\}=\partial_{\mathrm{rel}}\pi[C].
+\]
+Equation~\eqref{eq:naturality} still holds for hull formation. Region transport and boundary transport obey different laws.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{representation_examples.pdf}
+\caption{Task-dependent information preservation. Left: adding an interior source point changes the input but preserves its hull. Middle: the lower scan removes a point required by the complete hull. Right: projecting the square's boundary covers the whole interval, including its interior. Coordinates and constructions are exact; spacing is illustrative.}
+\label{fig:limits}
+\end{figure}
+These are small examples of a general methodological rule: a proof about a property, a partial view, or a quotient representation must not be silently promoted to a proof about the source object. Conversely, a sufficient quotient should not be rejected merely because it discards distinctions irrelevant to the selected task.
+
+\section{Relation to procedural agency and recursive inquiry}
+Following Russell and Norvig's general agent formalism \cite{russell}, a selected task policy can be written $a_t=f(h_t)$ on percept histories. A represented implementation uses $s_t=U(s_{t-1},a_{t-1},p_t)$ and $a_t=\pi(s_t)$. Its state must identify histories only when the required subsequent actions agree, the same form of factorization as Proposition~\ref{prop:recovery}.
+
+For a fixed exact hull task, the geometry, input convention, predicates, and stopping rule can be fixed in advance. A surrounding PAC research task can instead ask which representation suffices, whether determinant signs can be decided under a proposed input interface, or which invariant justifies a stack operation. Discovering a failed invariant can create a child proof obligation; discharging that obligation may permit the parent construction to resume. This is a proposed use of the lab's controller interfaces, not evidence that a controller automatically discovered the arguments in this paper.
+
+The comparison also distinguishes types of recursion. Repeated closure updates, a stack's repair loop, divide-and-conquer recursion, and descent into research obligations do not share a termination theorem merely because all are recursive. A claimed relation to the lab's $n$-ball or dimension-lifting machinery must supply explicit objects, maps, preserved structure, and any inductive invariant. Affine transport across dimensions is proved here; equivalence with a separate $n$-ball construction remains open.
+
+\section{Validation and integration obligations}\label{sec:validation}
+The accompanying Python supplement uses integer arithmetic for a planar monotone-chain routine and a separate certificate checker. For every subset of a $3\times3$ integer grid, the checker verifies input membership of returned vertices, containment of every input point in their convex hull, and irredundancy of the output. Containment is checked by enumerating singleton, segment, and triangle witnesses with exact integer predicates. In dimension two these witnesses suffice: any convex-combination witness with more than three points can be reduced by an affine dependence until at most three positive coefficients remain. The checker does not call the hull routine to decide containment.
+
+There are $2^9=512$ input subsets, including empty, singleton, and collinear cases; three further cases exercise duplicate records and input order. These bounded checks and the explicit counterexamples are reported in the supplement's machine-generated results. They are regression evidence for the reference code and illustrations; they do not prove correctness for all inputs, verify the categorical results, or constitute a run of the lab's Boundary Algorithm. No Isabelle, Lean, or MMT execution is reported as part of this work. The repository entry point \texttt{verify.py} runs without arguments, uses only the Python standard library, prints a JSON result, and performs no output-file writes. The accompanying \texttt{certxiv.json} declares this bounded code check for the TCB-2 replay route; a tier is not claimed to have been awarded. Mathematical arguments for the general closure and categorical results remain separate from this finite replay.
+
+A complete integration should satisfy the following contracts.
+\begin{enumerate}
+\item \textbf{Provider identity:} select and pin the Boundary Algorithm definitions, supported operations, state types, and trusted verification environment.
+\item \textbf{Interpretation:} define decoding into hull regions and distinguish source records, closed regions, extreme vertices, and partial chains.
+\item \textbf{Operational proof:} discharge the simulation obligations of Section~\ref{sec:operational}, including initialization, terminal correctness, and termination assumptions.
+\item \textbf{Evidence:} specify independent certificate checking and connect its acceptance theorem to decoded geometry; an emitted receipt alone is insufficient.
+\item \textbf{Transport:} prove identities, composition, and the chosen naturality or continuity law for every supported adapter. Preserve required evidence separately from geometric values.
+\item \textbf{Task scope:} state which input distinctions may be discarded, which later operations remain supported, and where provenance or source access must be retained.
+\end{enumerate}
+An executable benchmark can compare direct hull code with its reconstructed provider under identical inputs, arithmetic, output conventions, and resource accounting. Equal outputs would establish bounded agreement, while a semantic proof and operational refinement would justify the general specialization. Neither result alone would establish superiority of the general architecture.
+
+\section{Discussion}
+The statement that convex hull computation is a boundary algorithm has a rigorous reading when its terms are fixed. It constructs a least convex region and can return a finite representation of its extremal geometry. At the level of closure semantics, the connection is exact. At the level of algorithms, correctness requires the state and invariants appropriate to the selected construction. At the level of contexts, affine naturality and the Grothendieck construction provide explicit structure-preserving maps.
+
+For Boundary First Labs, the value is a controlled comparison with an established problem. The model supports precise positive results and precise failures: closure composition works, unrestricted boundary projection fails, finite saturation terminates under finite hypotheses, and local scan repair cannot be assigned an unjustified global invariant. These distinctions expose what an adapter must preserve and what an architectural claim still owes.
+
+The standard mathematics is inherited. The present contribution is its task-directed reconstruction into a boundary-computation comparison, the explicit closure-space transport model, and a set of operational and information-preservation obligations. A further paper may discharge the provider-specific formalization. This draft makes those obligations reviewable without treating a broad architectural resemblance as an established equivalence.
+
+\paragraph{Research provenance and drafting disclosure.}
+Nicholas T. Smith supplied the motivating convex-hull comparison and the Boundary First research direction. ChatGPT (OpenAI) assisted with mathematical development, drafting, literature checking, code, and document production. This is a draft for author review; the author retains authority over interpretation, claims, attribution, and release. The source span for the motivating comparison is the directly visible exchange, not a complete historical transcript. The companion PAC manuscript supplies architectural context and is not independent validation. Version 0.2 prepares a certXiv submission candidate by adding a read-only-compatible replay entry point and an explicit evidence map. This artifact does not claim publication, peer review, a successful certXiv replay, or machine verification of the paper's general propositions.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{cgal} S. Hert and S. Schirra. 2D convex hulls and extreme points. \emph{CGAL User Manual}. \url{https://doc.cgal.org/latest/Convex_hull_2/index.html}. Accessed December 17, 2026.
+\bibitem{edelman} P. H. Edelman and R. E. Jamison. The theory of convex geometries. \emph{Geometriae Dedicata}, 19:247--270, 1985. \href{https://doi.org/10.1007/BF00149365}{doi:10.1007/BF00149365}.
+\bibitem{afp} A. F. Ramos, D. B. Hulak, and R. J. G. B. de Queiroz. Andrew's monotone chain convex hull algorithm. \emph{Archive of Formal Proofs}, May 11, 2026. \url{https://isa-afp.org/entries/Andrew_Monotone_Chain.html}. External specification inspected December 17, 2026; proof session not replayed for this paper.
+\bibitem{streicher} T. Streicher. \emph{Fibered Categories \`a la Jean B\'enabou}. arXiv:1801.02927v20, 2023. \url{https://arxiv.org/abs/1801.02927v20}.
+\bibitem{lanfranchi} M. Lanfranchi. The Grothendieck construction in the context of tangent categories. \emph{Mathematical Structures in Computer Science}, 35:e19, 2025. \href{https://doi.org/10.1017/S0960129525000155}{doi:10.1017/S0960129525000155}. Background on the indexed/fibred correspondence; no tangent-category specialization is used here.
+\bibitem{russell} S. Russell and P. Norvig. \emph{Artificial Intelligence: A Modern Approach}. Fourth US edition. Pearson, 2021, Chapters 2--3. Companion site: \url{https://aima.cs.berkeley.edu/}.
+\bibitem{smith} N. T. Smith. \emph{Agentic Procedural Constructive Reverse Mathematics: A Boundary First Research Program in Mathematical Foundations and Computational Agency}. Boundary First Labs, preprint draft, version 0.3, December 17, 2026. Author-held manuscript; cited for architectural definitions, not independent validation.
+\end{thebibliography}
+\end{document}

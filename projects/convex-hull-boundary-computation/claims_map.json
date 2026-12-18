@@ -1,0 +1,149 @@
+{
+  "format": "Package evidence map, not a certified certXiv import schema",
+  "claims": [
+    {
+      "id": "M1",
+      "claim": "Least admissible completion is a closure operator with an adjunction",
+      "source": "manuscript.tex",
+      "latex_label": "thm:closure",
+      "assumptions": "Definition def:completion; intersection-closed family containing the carrier",
+      "evidence_type": "Mathematical proof; standard result reconstructed",
+      "replay_scope": "Not checked by verify.py",
+      "source_start_line": 78,
+      "verbatim_source_excerpt": "\\begin{theorem}[Closure and universal property]\\label{thm:closure}\nThe map $c=c_{\\mathcal A}$ is extensive, monotone, and idempotent:\n\\[\n S\\subseteq c(S),\\qquad S\\subseteq T\\Rightarrow c(S)\\subseteq c(T),\n \\qquad c(c(S))=c(S).\n\\]\nIts fixed points are exactly $\\mathcal A$. As a map $c:\\Pow(X)\\to\\mathcal A$ between inclusion posets, it is left adjoint to inclusion $i:\\mathcal A\\hookrightarrow\\Pow(X)$:\n\\begin{equation}\\label{eq:adjunction}\n c(S)\\subseteq C\\quad\\Longleftrightarrow\\quad S\\subseteq i(C)\n \\qquad(C\\in\\mathcal A).\n\\end{equation}\n\\end{theorem}"
+    },
+    {
+      "id": "M2",
+      "claim": "Convex hull is the exact convex specialization",
+      "source": "manuscript.tex",
+      "latex_label": "cor:specialization",
+      "assumptions": "M1; convex subsets of a finite-dimensional real affine space",
+      "evidence_type": "Mathematical proof; standard result reconstructed",
+      "replay_scope": "Not checked by verify.py",
+      "source_start_line": 94,
+      "verbatim_source_excerpt": "\\begin{corollary}[Exact convex specialization]\\label{cor:specialization}\nTaking $X=\\R^d$ and $\\mathcal A=\\Conv(\\R^d)$ gives $c_{\\mathcal A}(S)=\\Hull(S)$.\n\\end{corollary}"
+    },
+    {
+      "id": "M3",
+      "claim": "Closure admits the recursive insertion law",
+      "source": "manuscript.tex",
+      "latex_label": "prop:increment",
+      "assumptions": "Extensivity, monotonicity, idempotence",
+      "evidence_type": "Mathematical proof",
+      "replay_scope": "Not checked by verify.py",
+      "source_start_line": 102,
+      "verbatim_source_excerpt": "\\begin{proposition}[Incremental closure law]\\label{prop:increment}\nFor every closure operator $c$ and subsets $S,T$ of its carrier,\n\\begin{equation}\\label{eq:increment}\n c(S\\cup T)=c(c(S)\\cup T).\n\\end{equation}\nConsequently, if $H_k=\\Hull(\\{p_1,\\ldots,p_k\\})$, then\n$H_{k+1}=\\Hull(H_k\\cup\\{p_{k+1}\\})$.\n\\end{proposition}"
+    },
+    {
+      "id": "M4",
+      "claim": "Finite consequence saturation terminates and yields least rule closure",
+      "source": "manuscript.tex",
+      "latex_label": "thm:saturation",
+      "assumptions": "Finite carrier and finite rule set",
+      "evidence_type": "Mathematical proof",
+      "replay_scope": "Not checked by verify.py",
+      "source_start_line": 125,
+      "verbatim_source_excerpt": "\\begin{theorem}[Finite realization]\\label{thm:saturation}\nSaturation computes the least rule-closed superset $c_{\\mathcal R}(S)$. There are at most $|X\\setminus S|$ strict growth rounds, followed by a fixed-point check. Every intermediate $U_j$ satisfies $c_{\\mathcal R}(U_j)=c_{\\mathcal R}(S)$.\n\\end{theorem}"
+    },
+    {
+      "id": "M5",
+      "claim": "Affine maps commute with hull formation",
+      "source": "manuscript.tex",
+      "latex_label": "prop:naturality",
+      "assumptions": "Affine maps preserve finite convex combinations",
+      "evidence_type": "Mathematical proof",
+      "replay_scope": "Not checked by verify.py",
+      "source_start_line": 194,
+      "verbatim_source_excerpt": "\\begin{proposition}[Affine naturality]\\label{prop:naturality}\nFor every affine $f:V\\to W$ and every $S\\subseteq V$,\n\\begin{equation}\\label{eq:naturality}\n f[\\Hull_V(S)]=\\Hull_W(f[S]).\n\\end{equation}\nThus the hull maps form a natural transformation $\\Pow\\Rightarrow\\Conv$, where both functors act by direct image on affine arrows.\n\\end{proposition}"
+    },
+    {
+      "id": "M6",
+      "claim": "Closed direct image has an inverse-image right adjoint and is functorial",
+      "source": "manuscript.tex",
+      "latex_label": "thm:transport",
+      "assumptions": "Closure continuity",
+      "evidence_type": "Mathematical proof",
+      "replay_scope": "Not checked by verify.py",
+      "source_start_line": 216,
+      "verbatim_source_excerpt": "\\begin{theorem}[Transport adjunction and functoriality]\\label{thm:transport}\nFor a closure-continuous map $f:X\\to Y$, define on closed sets\n\\[\n f_!(C)=c_Y(f[C]),\\qquad f^*(D)=f^{-1}(D).\n\\]\nThen $f_!\\dashv f^*$. Moreover, $X\\mapsto\\Fix(c_X)$ and $f\\mapsto f_!$ define a covariant functor $\\mathcal F:\\CSp\\to\\mathbf{Cat}$.\n\\end{theorem}"
+    },
+    {
+      "id": "M7",
+      "claim": "The convex total category maps faithfully into the specified closure-space total category",
+      "source": "manuscript.tex",
+      "latex_label": "prop:comparison",
+      "assumptions": "M5, M6; explicit definitions of both categories",
+      "evidence_type": "Mathematical proof",
+      "replay_scope": "Not checked by verify.py; target is not the whole BA architecture",
+      "source_start_line": 243,
+      "verbatim_source_excerpt": "\\begin{proposition}[Concrete categorical comparison]\\label{prop:comparison}\nThere is a functor\n\\[\n K:\\Aff\\longrightarrow\\CSp,\\qquad V\\longmapsto(V,\\Hull_V),\n\\]\nand a faithful induced functor\n\\[\n J:\\int\\Conv\\longrightarrow\\int\\mathcal F,\n \\qquad(V,C)\\longmapsto((V,\\Hull_V),C).\n\\]\nIt sends an affine arrow to its underlying closure-continuous map, covers $K$, and preserves the displayed opcartesian lifts.\n\\end{proposition}"
+    },
+    {
+      "id": "C1",
+      "claim": "512 subsets of a 3x3 grid satisfy the finite hull certificate checks",
+      "source": "manuscript.tex",
+      "latex_label": "sec:validation",
+      "assumptions": "Exact integer arithmetic; independent membership-witness enumeration",
+      "evidence_type": "Bounded execution",
+      "replay_scope": "verify.py: run and check_certificate",
+      "source_start_line": 307,
+      "verbatim_source_excerpt": "\\section{Validation and integration obligations}\\label{sec:validation}\nThe accompanying Python supplement uses integer arithmetic for a planar monotone-chain routine and a separate certificate checker. For every subset of a $3\\times3$ integer grid, the checker verifies input membership of returned vertices, containment of every input point in their convex hull, and irredundancy of the output. Containment is checked by enumerating singleton, segment, and triangle witnesses with exact integer predicates. In dimension two these witnesses suffice: any convex-combination witness with more than three points can be reduced by an affine dependence until at most three positive coefficients remain. The checker does not call the hull routine to decide containment."
+    },
+    {
+      "id": "C2",
+      "claim": "Three additional order/duplicate cases satisfy the same checks",
+      "source": "manuscript.tex",
+      "latex_label": "sec:validation",
+      "assumptions": "Same checker as C1",
+      "evidence_type": "Bounded execution",
+      "replay_scope": "verify.py: run",
+      "source_start_line": 307,
+      "verbatim_source_excerpt": "\\section{Validation and integration obligations}\\label{sec:validation}\nThe accompanying Python supplement uses integer arithmetic for a planar monotone-chain routine and a separate certificate checker. For every subset of a $3\\times3$ integer grid, the checker verifies input membership of returned vertices, containment of every input point in their convex hull, and irredundancy of the output. Containment is checked by enumerating singleton, segment, and triangle witnesses with exact integer predicates. In dimension two these witnesses suffice: any convex-combination witness with more than three points can be reduced by an affine dependence until at most three positive coefficients remain. The checker does not call the hull routine to decide containment."
+    },
+    {
+      "id": "C3",
+      "claim": "One lower-chain stack need not preserve the prefix hull",
+      "source": "manuscript.tex",
+      "latex_label": "ex:pop",
+      "assumptions": "Explicit points (0,0),(1,1),(2,0)",
+      "evidence_type": "Explicit counterexample plus exact check",
+      "replay_scope": "verify.py: orientation -2 and failed point containment",
+      "source_start_line": 166,
+      "verbatim_source_excerpt": "\\begin{example}[A stack pop does not preserve the full prefix hull]\\label{ex:pop}\nTake lexicographically ordered points $a=(0,0)$, $b=(1,1)$, and $c=(2,0)$. Since $\\ori(a,b,c)=-2$, the lower scan removes $b$ and retains the chain $(a,c)$. But\n\\[\n \\Hull(\\{a,b,c\\})\\ne\\Hull(\\{a,c\\}).\n\\]\nThe former is a triangle; the latter is a segment. The upper scan retains $b$. The final two-chain output is correct, while a proposed invariant identifying one stack's hull with the full processed hull is false.\n\\end{example}"
+    },
+    {
+      "id": "C4",
+      "claim": "Hull does not recover the original source set",
+      "source": "manuscript.tex",
+      "latex_label": "ex:source",
+      "assumptions": "Square corners versus the same corners plus their center",
+      "evidence_type": "Explicit counterexample plus exact check",
+      "replay_scope": "verify.py: equal hull outputs",
+      "source_start_line": 276,
+      "verbatim_source_excerpt": "\\begin{example}[Hull versus input]\\label{ex:source}\nLet $S_1=\\{(0,0),(2,0),(2,2),(0,2)\\}$ and $S_2=S_1\\cup\\{(1,1)\\}$. They have identical hulls but different source sets and cardinalities. With $O(S)=\\Hull(S)$, neither exact source recovery nor cardinality recovery factors through $O$ on a domain containing both. Original record multiplicity, arrival order, and provenance require still richer source types than finite sets.\n\\end{example}"
+    },
+    {
+      "id": "C5",
+      "claim": "Initial hull plus a deletion request does not determine the new hull",
+      "source": "manuscript.tex",
+      "latex_label": "ex:deletion",
+      "assumptions": "Triangle versus triangle with a non-extreme source point",
+      "evidence_type": "Explicit counterexample plus exact check",
+      "replay_scope": "verify.py: equal initial hulls and different post-deletion outputs",
+      "source_start_line": 280,
+      "verbatim_source_excerpt": "\\begin{example}[Deletion requires additional state]\\label{ex:deletion}\nLet $A=\\{(0,0),(2,0),(0,2)\\}$ and $B=A\\cup\\{(1,0)\\}$. Initially their hulls agree. Delete the shared input point $(2,0)$. The hull of $A\\setminus\\{(2,0)\\}$ is a vertical segment, while that of $B\\setminus\\{(2,0)\\}$ is a triangle. Therefore no function of the initial hull and that deletion instruction alone computes both outcomes. Equation~\\eqref{eq:increment} only established insertion sufficiency.\n\\end{example}"
+    },
+    {
+      "id": "M8",
+      "claim": "Boundary does not commute with projection",
+      "source": "manuscript.tex",
+      "latex_label": "ex:projection",
+      "assumptions": "Square perimeter projected to the line",
+      "evidence_type": "Mathematical counterexample; only rational samples in replay",
+      "replay_scope": "verify.py samples illustrate interval membership, not the universal proof",
+      "source_start_line": 284,
+      "verbatim_source_excerpt": "\\begin{example}[Topological boundary does not commute with projection]\\label{ex:projection}\nTake $C=[0,1]^2$ and $\\pi(x,y)=x$. Its perimeter projects onto all of $[0,1]$, whereas the relative boundary of $\\pi[C]$ in its affine hull $\\R$ is $\\{0,1\\}$. Thus\n\\[\n \\pi[\\partial C]=[0,1]\\ne\\{0,1\\}=\\partial_{\\mathrm{rel}}\\pi[C].\n\\]\nEquation~\\eqref{eq:naturality} still holds for hull formation. Region transport and boundary transport obey different laws.\n\\end{example}"
+    }
+  ],
+  "open_obligation": "No operational refinement to a pinned full Boundary Algorithm provider is proved or replayed."
+}
